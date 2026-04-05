@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "A student who has registered for higher studies guidance.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Student's full name" },
+        "phone": { "type": "string", "description": "Student's phone number (10 digits)" },
+        "stream": { "type": "string", "description": "Stream chosen in +2 (Science, Commerce, Humanities, Other)" },
+        "science_type": { "type": "string", "description": "Sub-stream for Science (Computer Science, Bio Science)" },
+        "age": { "type": "number", "description": "Student's age" },
+        "district": { "type": "string", "description": "Student's district" },
+        "school": { "type": "string", "description": "Student's school name" },
+        "preferred_city": { "type": "string", "description": "Preferred city for higher studies" },
+        "interested_course": { "type": "string", "description": "Course interested in" },
+        "created_at": { "type": "string", "format": "date-time", "description": "Timestamp of registration" },
+        "step": { "type": "number", "description": "The highest form step completed (1 or 2)" }
+      },
+      "required": ["name", "phone", "stream", "created_at", "step"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user of the system, potentially with administrative roles.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "description": "User's email address" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User's role in the system" }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of registered students"
+    },
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Collection of system users and their roles"
+    }
+  }
+}
